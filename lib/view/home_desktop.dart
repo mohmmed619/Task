@@ -1,7 +1,7 @@
-import 'package:app/controller/cubit/get_data/tasks_cubit.dart';
-import 'package:app/controller/cubit/get_data/tasks_state.dart';
+import 'package:app/controller/cubit/get_data_cubit/data_cubit.dart';
+import 'package:app/controller/cubit/get_data_cubit/data_state.dart';
 import 'package:app/core/app_colors.dart';
-import 'package:app/functions/delete_task_dialog.dart';
+import 'package:app/dialogs/delete_task_dialog.dart';
 import 'package:app/widgets/StatCard.dart';
 import 'package:app/widgets/task_add_action.dart';
 import 'package:app/widgets/task_app_logo.dart';
@@ -12,14 +12,14 @@ import 'package:app/widgets/task_title_logo.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class DesktopHome extends StatefulWidget {
-  const DesktopHome({super.key});
+class HomeDesktop extends StatefulWidget {
+  const HomeDesktop({super.key});
 
   @override
-  State<DesktopHome> createState() => _DesktopHomeState();
+  State<HomeDesktop> createState() => _HomeDesktopState();
 }
 
-class _DesktopHomeState extends State<DesktopHome> {
+class _HomeDesktopState extends State<HomeDesktop> {
   final _searchController = TextEditingController();
   final _taskController = TextEditingController();
 

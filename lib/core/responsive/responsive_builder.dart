@@ -1,5 +1,5 @@
+import '../constants/constans_size_screen.dart';
 import 'package:flutter/material.dart';
-import 'breakpoints.dart';
 
 class ResponsiveBuilder extends StatelessWidget {
   final Widget mobile;
@@ -17,8 +17,8 @@ class ResponsiveBuilder extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        if (constraints.maxWidth < Breakpoints.mobile) return mobile;
-        if (constraints.maxWidth < Breakpoints.tablet) {
+        if (constraints.maxWidth < ConstansSizeScreen.mobile) return mobile;
+        if (constraints.maxWidth < ConstansSizeScreen.tablet) {
           return tablet ?? mobile;
         }
         return desktop;

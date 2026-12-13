@@ -1,5 +1,6 @@
 import 'package:app/controller/cubit/login/login_state.dart';
 import 'package:app/core/app_colors.dart';
+import 'package:app/validators/auth_login.dart';
 import 'package:app/widgets/task_title_logo.dart';
 import 'package:app/widgets/task_app_logo.dart';
 import 'package:app/widgets/task_labeled_text_field.dart';
@@ -83,7 +84,7 @@ class _TaskLoginFormState extends State<TaskLoginForm> {
             hint: 'name@example.com',
             controller: _emailController,
             keyboardType: TextInputType.emailAddress,
-            validator: LoginCubit.validateEmail,
+            validator: AuthLogin.validateEmail,
           ),
           SizedBox(height: widget.fieldsGap),
           TaskTitleLogo(Title: 'password'),
@@ -92,7 +93,7 @@ class _TaskLoginFormState extends State<TaskLoginForm> {
             controller: _passwordController,
             isPassword: true,
             textInputAction: TextInputAction.done,
-            validator: LoginCubit.validatePassword,
+            validator: AuthLogin.validatePassword,
             onSubmitted: (_) => _submit(),
           ),
           SizedBox(height: widget.buttonGap),

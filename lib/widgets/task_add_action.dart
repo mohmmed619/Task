@@ -1,4 +1,4 @@
-import 'package:app/functions/show_task_sheet.dart';
+import 'package:app/dialogs/show_task_sheet.dart';
 import 'package:app/widgets/task_primary_button.dart';
 import 'package:flutter/material.dart';
 
@@ -19,11 +19,8 @@ class TaskAddAction extends StatelessWidget {
     return TaskPrimaryButton(
       label: label,
       icon: Icons.add,
-      onPressed: () => showTaskSheet(
-        context,
-        controller: controller,
-        onSave: onSave,
-      ),
+      onPressed: () =>
+          showTaskSheet(context, controller: controller, onSave: onSave),
     );
   }
 }

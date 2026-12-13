@@ -1,7 +1,7 @@
 import 'dart:async';
-import 'package:app/auth/desktop_login.dart';
-import 'package:app/auth/mobile_login.dart';
-import 'package:app/auth/tablet_login.dart';
+import 'package:app/view/auth/desktop_login.dart';
+import 'package:app/view/auth/mobile_login.dart';
+import 'package:app/view/auth/tablet_login.dart';
 import 'package:app/core/app_colors.dart';
 import 'package:app/core/responsive/responsive_builder.dart';
 import 'package:app/widgets/task_splash_content.dart';

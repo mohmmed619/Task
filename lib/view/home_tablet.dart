@@ -1,7 +1,7 @@
-import 'package:app/controller/cubit/get_data/tasks_cubit.dart';
-import 'package:app/controller/cubit/get_data/tasks_state.dart';
+import 'package:app/controller/cubit/get_data_cubit/data_cubit.dart';
+import 'package:app/controller/cubit/get_data_cubit/data_state.dart';
 import 'package:app/core/app_colors.dart';
-import 'package:app/functions/delete_task_dialog.dart';
+import 'package:app/dialogs/delete_task_dialog.dart';
 import 'package:app/widgets/StatCard.dart';
 import 'package:app/widgets/task_add_action.dart';
 import 'package:app/widgets/task_app_logo.dart';
@@ -12,14 +12,14 @@ import 'package:app/widgets/task_title_logo.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class TabletHome extends StatefulWidget {
-  const TabletHome({super.key});
+class Hometablet extends StatefulWidget {
+  const Hometablet({super.key});
 
   @override
-  State<TabletHome> createState() => _TabletHomeState();
+  State<Hometablet> createState() => _HometabletState();
 }
 
-class _TabletHomeState extends State<TabletHome> {
+class _HometabletState extends State<Hometablet> {
   final _searchController = TextEditingController();
   final _taskController = TextEditingController();
 
