@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-class TaskAnimatedText extends StatelessWidget {
+class AnimatedText extends StatelessWidget {
   final String text;
   final TextStyle? style;
   final Duration duration;
 
-  const TaskAnimatedText({
+  const AnimatedText({
     super.key,
     required this.text,
     this.style,

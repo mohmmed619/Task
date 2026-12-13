@@ -1,8 +1,8 @@
 import 'package:app/core/app_colors.dart';
 import 'package:flutter/material.dart';
 
-class TaskLabeledTextField extends StatefulWidget {
-  const TaskLabeledTextField({
+class LabeledTextField extends StatefulWidget {
+  const LabeledTextField({
     super.key,
     required this.hint,
     required this.controller,
@@ -22,11 +22,11 @@ class TaskLabeledTextField extends StatefulWidget {
   final ValueChanged<String>? onSubmitted;
 
   @override
-  State<TaskLabeledTextField> createState() => _TaskLabeledTextFieldState();
+  State<LabeledTextField> createState() => _LabeledTextFieldState();
 }
 
-class _TaskLabeledTextFieldState extends State<TaskLabeledTextField> {
-  bool _obscure = true;
+class _LabeledTextFieldState extends State<LabeledTextField> {
+  bool _isPasswordHidden = true;
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +44,7 @@ class _TaskLabeledTextFieldState extends State<TaskLabeledTextField> {
           validator: widget.validator,
           keyboardType: widget.keyboardType,
           textInputAction: widget.textInputAction,
-          obscureText: widget.isPassword && _obscure,
+          obscureText: widget.isPassword && _isPasswordHidden,
           onFieldSubmitted: widget.onSubmitted,
           decoration: InputDecoration(
             hintText: widget.hint,
@@ -69,13 +69,13 @@ class _TaskLabeledTextFieldState extends State<TaskLabeledTextField> {
             suffixIcon: widget.isPassword
                 ? IconButton(
                     icon: Icon(
-                      _obscure
+                      _isPasswordHidden
                           ? Icons.visibility_outlined
                           : Icons.visibility_off_outlined,
                       size: 20,
                       color: AppColors.textSecondary,
                     ),
-                    onPressed: () => setState(() => _obscure = !_obscure),
+                    onPressed: () => setState(() => _isPasswordHidden = !_isPasswordHidden),
                   )
                 : null,
           ),

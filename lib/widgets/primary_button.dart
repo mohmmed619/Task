@@ -1,8 +1,8 @@
 import 'package:app/core/app_colors.dart';
 import 'package:flutter/material.dart';
 
-class TaskPrimaryButton extends StatefulWidget {
-  const TaskPrimaryButton({
+class PrimaryButton extends StatefulWidget {
+  const PrimaryButton({
     super.key,
     required this.label,
     required this.onPressed,
@@ -22,24 +22,24 @@ class TaskPrimaryButton extends StatefulWidget {
   final Color? borderColor;
 
   @override
-  State<TaskPrimaryButton> createState() => _TaskPrimaryButtonState();
+  State<PrimaryButton> createState() => _PrimaryButtonState();
 }
 
-class _TaskPrimaryButtonState extends State<TaskPrimaryButton> {
-  bool _pressed = false;
+class _PrimaryButtonState extends State<PrimaryButton> {
+  bool _isPressed = false;
 
   void _setPressed(bool value) {
-    if (_pressed != value) setState(() => _pressed = value);
+    if (_isPressed != value) setState(() => _isPressed = value);
   }
 
   @override
   Widget build(BuildContext context) {
-    final bg = widget.backgroundColor ?? AppColors.primary;
-    final fg = widget.color ?? AppColors.surface;
+    final backgroundColor = widget.backgroundColor ?? AppColors.primary;
+    final foregroundColor = widget.color ?? AppColors.surface;
     final enabled = widget.onPressed != null && !widget.isLoading;
 
     return AnimatedScale(
-      scale: _pressed ? 0.96 : 1.0,
+      scale: _isPressed ? 0.96 : 1.0,
       duration: const Duration(milliseconds: 100),
       child: SizedBox(
         width: double.infinity,
@@ -51,10 +51,10 @@ class _TaskPrimaryButtonState extends State<TaskPrimaryButton> {
           child: ElevatedButton(
             onPressed: enabled ? widget.onPressed : null,
             style: ElevatedButton.styleFrom(
-              backgroundColor: bg,
-              foregroundColor: fg,
-              disabledBackgroundColor: bg,
-              disabledForegroundColor: fg,
+              backgroundColor: backgroundColor,
+              foregroundColor: foregroundColor,
+              disabledBackgroundColor: backgroundColor,
+              disabledForegroundColor: foregroundColor,
               elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
@@ -76,7 +76,7 @@ class _TaskPrimaryButtonState extends State<TaskPrimaryButton> {
                       height: 20,
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        color: fg,
+                        color: foregroundColor,
                       ),
                     )
                   : Row(
@@ -84,13 +84,13 @@ class _TaskPrimaryButtonState extends State<TaskPrimaryButton> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         if (widget.icon != null) ...[
-                          Icon(widget.icon, size: 18, color: fg),
+                          Icon(widget.icon, size: 18, color: foregroundColor),
                           const SizedBox(width: 6),
                         ],
                         Text(
                           widget.label,
                           style: TextStyle(
-                            color: fg,
+                            color: foregroundColor,
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
                           ),

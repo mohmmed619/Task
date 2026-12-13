@@ -1,20 +1,20 @@
-import 'package:app/widgets/task_filter_tabs.dart';
-import 'package:app/widgets/task_progress_card.dart';
-import 'package:app/widgets/task_search_field.dart';
+import 'package:app/widgets/task_filters.dart';
+import 'package:app/widgets/progress_card.dart';
+import 'package:app/widgets/task_search.dart';
 import 'package:flutter/material.dart';
 
-class TaskControlsSection extends StatelessWidget {
-  final int done;
-  final int total;
+class TaskControls extends StatelessWidget {
+  final int completedCount;
+  final int totalCount;
   final TaskFilter selectedFilter;
   final TextEditingController searchController;
   final ValueChanged<String> onSearchChanged;
   final ValueChanged<TaskFilter> onFilterChanged;
 
-  const TaskControlsSection({
+  const TaskControls({
     super.key,
-    required this.done,
-    required this.total,
+    required this.completedCount,
+    required this.totalCount,
     required this.selectedFilter,
     required this.searchController,
     required this.onSearchChanged,
@@ -25,14 +25,17 @@ class TaskControlsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        TaskProgressCard(done: done, total: total),
+        ProgressCard(
+          completedCount: completedCount,
+          totalCount: totalCount,
+        ),
         const SizedBox(height: 16),
-        TaskSearchField(
+        TaskSearch(
           controller: searchController,
           onChanged: onSearchChanged,
         ),
         const SizedBox(height: 16),
-        TaskFilterTabs(selected: selectedFilter, onSelected: onFilterChanged),
+        TaskFilters(selected: selectedFilter, onSelected: onFilterChanged),
       ],
     );
   }

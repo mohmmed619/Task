@@ -1,19 +1,19 @@
 import 'package:app/controller/cubit/get_data/tasks_state.dart';
 import 'package:app/core/app_colors.dart';
-import 'package:app/model/task_model.dart';
-import 'package:app/widgets/task_empty_state.dart';
+import 'package:app/model/task.dart';
+import 'package:app/widgets/empty_state.dart';
 import 'package:app/widgets/task_item.dart';
 import 'package:flutter/material.dart';
 
-class TaskListSection extends StatelessWidget {
+class TaskList extends StatelessWidget {
   final TasksState state;
-  final List<TaskModel> tasks;
+  final List<Task> tasks;
   final VoidCallback onRetry;
   final VoidCallback onClearSearch;
-  final ValueChanged<TaskModel> onToggle;
-  final ValueChanged<TaskModel> onDelete;
+  final ValueChanged<Task> onToggle;
+  final ValueChanged<Task> onDelete;
 
-  const TaskListSection({
+  const TaskList({
     super.key,
     required this.state,
     required this.tasks,
@@ -34,7 +34,7 @@ class TaskListSection extends StatelessWidget {
     if (currentState is TasksFailure) {
       return Center(
         child: SingleChildScrollView(
-          child: TaskEmptyState(
+          child: EmptyState(
             color: AppColors.error,
             icon: Icons.error_outline_sharp,
             title: 'Couldn\'t load tasks',
@@ -49,7 +49,7 @@ class TaskListSection extends StatelessWidget {
     if (tasks.isEmpty) {
       return Center(
         child: SingleChildScrollView(
-          child: TaskEmptyState(
+          child: EmptyState(
             icon: Icons.search,
             title: 'No matching tasks',
             subtitle: 'Try another title or clear your search.',
@@ -65,7 +65,7 @@ class TaskListSection extends StatelessWidget {
       itemBuilder: (context, index) {
         final task = tasks[index];
         return TaskItem(
-          isDone: task.isCompleted,
+          isCompleted: task.isCompleted,
           title: task.title,
           onToggle: () => onToggle(task),
           onDelete: () => onDelete(task),

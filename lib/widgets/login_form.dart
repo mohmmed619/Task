@@ -1,16 +1,16 @@
 import 'package:app/controller/cubit/login/login_state.dart';
 import 'package:app/core/app_colors.dart';
-import 'package:app/validators/auth_login.dart';
-import 'package:app/widgets/task_title_logo.dart';
-import 'package:app/widgets/task_app_logo.dart';
-import 'package:app/widgets/task_labeled_text_field.dart';
-import 'package:app/widgets/task_primary_button.dart';
+import 'package:app/validators/login_validator.dart';
+import 'package:app/widgets/app_title.dart';
+import 'package:app/widgets/app_logo.dart';
+import 'package:app/widgets/labeled_text_field.dart';
+import 'package:app/widgets/primary_button.dart';
 import 'package:app/controller/cubit/login/login_cubit.dart';
 import 'package:app/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class TaskLoginForm extends StatefulWidget {
+class LoginForm extends StatefulWidget {
   final double logoSize;
   final double titleSize;
   final double subtitleSize;
@@ -20,7 +20,7 @@ class TaskLoginForm extends StatefulWidget {
   final double fieldsGap;
   final double buttonGap;
 
-  const TaskLoginForm({
+  const LoginForm({
     super.key,
     this.logoSize = 50,
     this.titleSize = 25,
@@ -33,10 +33,10 @@ class TaskLoginForm extends StatefulWidget {
   });
 
   @override
-  State<TaskLoginForm> createState() => _TaskLoginFormState();
+  State<LoginForm> createState() => _LoginFormState();
 }
 
-class _TaskLoginFormState extends State<TaskLoginForm> {
+class _LoginFormState extends State<LoginForm> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -66,9 +66,9 @@ class _TaskLoginFormState extends State<TaskLoginForm> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          TaskAppLogo(size: widget.logoSize),
+          AppLogo(size: widget.logoSize),
           SizedBox(height: widget.logoGap),
-          TaskTitleLogo(Title: "Task Manager", fontSize: widget.titleSize),
+          AppTitle(title: "Task Manager", fontSize: widget.titleSize),
           SizedBox(height: widget.subtitleGap),
           Text(
             'Enter your email and password to continue.',
@@ -78,21 +78,21 @@ class _TaskLoginFormState extends State<TaskLoginForm> {
             ),
           ),
           SizedBox(height: widget.afterSubtitleGap),
-          TaskTitleLogo(Title: 'Email'),
-          TaskLabeledTextField(
+          AppTitle(title: 'Email'),
+          LabeledTextField(
             hint: 'name@example.com',
             controller: _emailController,
             keyboardType: TextInputType.emailAddress,
-            validator: AuthLogin.validateEmail,
+            validator: LoginValidator.validateEmail,
           ),
           SizedBox(height: widget.fieldsGap),
-          TaskTitleLogo(Title: 'password'),
-          TaskLabeledTextField(
+          AppTitle(title: 'password'),
+          LabeledTextField(
             hint: 'Enter your password',
             controller: _passwordController,
             isPassword: true,
             textInputAction: TextInputAction.done,
-            validator: AuthLogin.validatePassword,
+            validator: LoginValidator.validatePassword,
             onSubmitted: (_) => _submit(),
           ),
           SizedBox(height: widget.buttonGap),
@@ -109,7 +109,7 @@ class _TaskLoginFormState extends State<TaskLoginForm> {
               }
             },
             builder: (context, state) {
-              return TaskPrimaryButton(
+              return PrimaryButton(
                 backgroundColor: AppColors.primary,
                 label: 'Log In',
                 isLoading: state is LoginLoading,

@@ -1,5 +1,5 @@
-import 'package:app/widgets/task_app_logo.dart';
-import 'package:app/widgets/task_title_logo.dart';
+import 'package:app/widgets/app_logo.dart';
+import 'package:app/widgets/app_title.dart';
 import 'package:flutter/material.dart';
 
 class TaskHeader extends StatelessWidget {
@@ -19,8 +19,8 @@ class TaskHeader extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        TaskTitleLogo(Title: title, fontSize: titleSize),
-        TaskAppLogo(size: logoSize),
+        AppTitle(title: title, fontSize: titleSize),
+        AppLogo(size: logoSize),
       ],
     );
   }

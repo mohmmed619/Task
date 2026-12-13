@@ -2,7 +2,7 @@ import 'package:app/core/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class TaskItem extends StatelessWidget {
-  final bool isDone;
+  final bool isCompleted;
   final String title;
   final VoidCallback onToggle;
   final VoidCallback onDelete;
@@ -11,7 +11,7 @@ class TaskItem extends StatelessWidget {
     required this.onToggle,
     required this.onDelete,
     required this.title,
-    required this.isDone,
+    required this.isCompleted,
   });
 
   @override
@@ -20,7 +20,7 @@ class TaskItem extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: isDone
+        color: isCompleted
             ? AppColors.primary.withValues(alpha: 0.08)
             : AppColors.background,
         borderRadius: BorderRadius.circular(12),
@@ -34,8 +34,8 @@ class TaskItem extends StatelessWidget {
               return ScaleTransition(scale: animation, child: child);
             },
             child: Checkbox(
-              key: ValueKey(isDone),
-              value: isDone,
+              key: ValueKey(isCompleted),
+              value: isCompleted,
               activeColor: AppColors.primary,
               onChanged: (_) => onToggle(),
               shape: ContinuousRectangleBorder(
@@ -47,8 +47,8 @@ class TaskItem extends StatelessWidget {
             child: Text(
               title,
               style: TextStyle(
-                decoration: isDone ? TextDecoration.lineThrough : null,
-                color: isDone ? AppColors.textSecondary : AppColors.textPrimary,
+                decoration: isCompleted ? TextDecoration.lineThrough : null,
+                color: isCompleted ? AppColors.textSecondary : AppColors.textPrimary,
               ),
             ),
           ),

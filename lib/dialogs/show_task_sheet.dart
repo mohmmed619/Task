@@ -1,7 +1,7 @@
 import 'package:app/core/app_colors.dart';
-import 'package:app/widgets/task_labeled_text_field.dart';
-import 'package:app/widgets/task_primary_button.dart';
-import 'package:app/widgets/task_title_logo.dart';
+import 'package:app/widgets/labeled_text_field.dart';
+import 'package:app/widgets/primary_button.dart';
+import 'package:app/widgets/app_title.dart';
 import 'package:flutter/material.dart';
 
 Future<void> showTaskSheet(
@@ -90,9 +90,9 @@ class _TaskSheetState extends State<_TaskSheet> {
             ],
           ),
           const SizedBox(height: 12),
-          TaskTitleLogo(Title: 'Task title'),
+          AppTitle(title: 'Task title'),
           const SizedBox(height: 8),
-          TaskLabeledTextField(
+          LabeledTextField(
             hint: 'e.g. Build task form',
             controller: widget.controller,
             textInputAction: TextInputAction.done,
@@ -101,7 +101,7 @@ class _TaskSheetState extends State<_TaskSheet> {
             },
           ),
           const SizedBox(height: 12),
-          TaskPrimaryButton(label: 'Save', onPressed: _canSave ? _save : null),
+          PrimaryButton(label: 'Save', onPressed: _canSave ? _save : null),
         ],
       ),
     );

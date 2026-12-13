@@ -1,7 +1,7 @@
 import 'package:app/core/app_colors.dart';
 import 'package:app/controller/cubit/get_data/tasks_cubit.dart';
 import 'package:app/controller/cubit/get_data/tasks_state.dart';
-import 'package:app/widgets/task_primary_button.dart';
+import 'package:app/widgets/primary_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -69,7 +69,7 @@ Future<bool?> showDeleteTaskDialog(
                     Row(
                       children: [
                         Expanded(
-                          child: TaskPrimaryButton(
+                          child: PrimaryButton(
                             label: 'Cancel',
                             backgroundColor: AppColors.surface,
                             color: AppColors.textPrimary,
@@ -81,7 +81,7 @@ Future<bool?> showDeleteTaskDialog(
                         ),
                         const SizedBox(width: 12),
                         Expanded(
-                          child: TaskPrimaryButton(
+                          child: PrimaryButton(
                             isLoading: isLoading,
                             label: 'Delete',
                             backgroundColor: AppColors.error,

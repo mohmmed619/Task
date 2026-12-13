@@ -1,15 +1,20 @@
 import 'package:app/core/app_colors.dart';
-import 'package:app/widgets/task_animated_text.dart';
+import 'package:app/widgets/animated_text.dart';
 import 'package:flutter/material.dart';
 
-class TaskProgressCard extends StatelessWidget {
-  final int done;
-  final int total;
-  const TaskProgressCard({super.key, required this.done, required this.total});
+class ProgressCard extends StatelessWidget {
+  final int completedCount;
+  final int totalCount;
+
+  const ProgressCard({
+    super.key,
+    required this.completedCount,
+    required this.totalCount,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final value = total == 0 ? 0.0 : done / total;
+    final progressRatio = totalCount == 0 ? 0.0 : completedCount / totalCount;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
       decoration: BoxDecoration(
@@ -24,16 +29,16 @@ class TaskProgressCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  TaskAnimatedText(
-                    text: '$done of',
+                  AnimatedText(
+                    text: '$completedCount of',
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
                       color: AppColors.primary,
                     ),
                   ),
-                  TaskAnimatedText(
-                    text: ' $total',
+                  AnimatedText(
+                    text: ' $totalCount',
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
@@ -52,7 +57,7 @@ class TaskProgressCard extends StatelessWidget {
               ),
 
               Text(
-                '${(value * 100).round()}%',
+                '${(progressRatio * 100).round()}%',
                 style: const TextStyle(color: AppColors.primary, fontSize: 20),
               ),
             ],
@@ -61,7 +66,7 @@ class TaskProgressCard extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(4),
             child: LinearProgressIndicator(
-              value: value,
+              value: progressRatio,
               minHeight: 6,
               backgroundColor: AppColors.surface,
               color: AppColors.primary,

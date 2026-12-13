@@ -1,5 +1,5 @@
 import 'package:app/core/app_colors.dart';
-import 'package:app/widgets/task_login_form.dart';
+import 'package:app/widgets/login_form.dart';
 import 'package:flutter/material.dart';
 
 class DesktopLogin extends StatelessWidget {
@@ -22,7 +22,7 @@ class DesktopLogin extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: const Color(0xFFE0E0E8)),
                 ),
-                child: TaskLoginForm(
+                child: LoginForm(
                   logoSize: 56,
                   titleSize: 28,
                   subtitleSize: 14,

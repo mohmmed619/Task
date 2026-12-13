@@ -1,5 +1,5 @@
 import 'package:app/core/app_colors.dart';
-import 'package:app/widgets/task_login_form.dart';
+import 'package:app/widgets/login_form.dart';
 import 'package:flutter/material.dart';
 
 class MobileLogin extends StatelessWidget {
@@ -12,7 +12,7 @@ class MobileLogin extends StatelessWidget {
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 120),
-          child: const TaskLoginForm(),
+          child: const LoginForm(),
         ),
       ),
     );

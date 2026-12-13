@@ -1,16 +1,16 @@
 import 'package:app/controller/cubit/get_data/tasks_cubit.dart';
 import 'package:app/controller/cubit/login/login_cubit.dart';
 import 'package:app/routes/app_routes.dart';
-import 'package:app/routes_page.dart';
+import 'package:app/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const TaskApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class TaskApp extends StatelessWidget {
+  const TaskApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +22,7 @@ class MyApp extends StatelessWidget {
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         initialRoute: AppRoutes.splash,
-        routes: RoutesPage.routes,
+        routes: AppRouter.routes,
       ),
     );
   }

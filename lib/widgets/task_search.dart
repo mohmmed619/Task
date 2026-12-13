@@ -1,11 +1,11 @@
 import 'package:app/core/app_colors.dart';
 import 'package:flutter/material.dart';
 
-class TaskSearchField extends StatelessWidget {
+class TaskSearch extends StatelessWidget {
   final ValueChanged<String> onChanged;
   final TextEditingController? controller;
 
-  const TaskSearchField({
+  const TaskSearch({
     super.key,
     required this.onChanged,
     this.controller,

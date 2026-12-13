@@ -1,8 +1,8 @@
 import 'package:app/controller/cubit/get_data/tasks_state.dart';
-import 'package:app/model/task_model.dart';
-import 'package:app/repository/tasks_repository.dart';
-import 'package:app/servers/sto_srever.dart';
-import 'package:app/widgets/task_filter_tabs.dart';
+import 'package:app/model/task.dart';
+import 'package:app/repository/task_repository.dart';
+import 'package:app/servers/task_api.dart';
+import 'package:app/widgets/task_filters.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class TasksCubit extends Cubit<TasksState> {
@@ -10,51 +10,56 @@ class TasksCubit extends Cubit<TasksState> {
     loadTasks();
   }
 
-  final repo = TasksRepository(StoServer());
+  final _repository = TaskRepository(TaskApi());
 
-  TasksLoaded? get _loaded {
-    final s = state;
-    return s is TasksLoaded && s is! TasksDeleting ? s : null;
+  TasksLoaded? get _loadedState {
+    final loadedState = state;
+    return loadedState is TasksLoaded && loadedState is! TasksDeleting
+        ? loadedState
+        : null;
   }
 
   Future<void> loadTasks() async {
     emit(TasksLoading());
     try {
-      emit(TasksLoaded(await repo.getTasks()));
+      emit(TasksLoaded(await _repository.getTasks()));
     } catch (_) {
       emit(TasksFailure('Check your connection and try again'));
     }
   }
 
   Future<void> addTask(String title) async {
-    final s = _loaded;
-    if (s == null) return;
+    final loadedState = _loadedState;
+    if (loadedState == null) return;
 
-    final task = TaskModel(
-      id: DateTime.now().millisecondsSinceEpoch,
-      title: title,
-    );
-    emit(s.copyWith(tasks: [task, ...s.tasks]));
+    final task = Task(id: DateTime.now().millisecondsSinceEpoch, title: title);
+    emit(loadedState.copyWith(tasks: [task, ...loadedState.tasks]));
 
     try {
-      await repo.addTask(title);
+      await _repository.addTask(title);
     } catch (_) {
-      final cur = _loaded;
-      if (cur == null) return;
+      final latestState = _loadedState;
+      if (latestState == null) return;
       emit(
-        cur.copyWith(tasks: cur.tasks.where((t) => t.id != task.id).toList()),
+        latestState.copyWith(
+          tasks: latestState.tasks
+              .where((existingTask) => existingTask.id != task.id)
+              .toList(),
+        ),
       );
     }
   }
 
   void toggleTask(int id) {
-    final s = _loaded;
-    if (s == null) return;
+    final loadedState = _loadedState;
+    if (loadedState == null) return;
     emit(
-      s.copyWith(
-        tasks: s.tasks
+      loadedState.copyWith(
+        tasks: loadedState.tasks
             .map(
-              (t) => t.id == id ? t.copyWith(isCompleted: !t.isCompleted) : t,
+              (task) => task.id == id
+                  ? task.copyWith(isCompleted: !task.isCompleted)
+                  : task,
             )
             .toList(),
       ),
@@ -62,41 +67,49 @@ class TasksCubit extends Cubit<TasksState> {
   }
 
   Future<void> deleteTask(int id) async {
-    final s = _loaded;
-    if (s == null || !s.tasks.any((t) => t.id == id)) return;
+    final loadedState = _loadedState;
+    if (loadedState == null || !loadedState.tasks.any((task) => task.id == id))
+      return;
 
-    emit(TasksDeleting(s.tasks, taskId: id, query: s.query, filter: s.filter));
+    emit(
+      TasksDeleting(
+        loadedState.tasks,
+        taskId: id,
+        query: loadedState.query,
+        filter: loadedState.filter,
+      ),
+    );
 
     try {
-      await repo.deleteTask(id);
+      await _repository.deleteTask(id);
       emit(
         TasksDeleteSuccess(
-          s.tasks.where((t) => t.id != id).toList(),
+          loadedState.tasks.where((task) => task.id != id).toList(),
           taskId: id,
-          query: s.query,
-          filter: s.filter,
+          query: loadedState.query,
+          filter: loadedState.filter,
         ),
       );
     } catch (_) {
       emit(
         TasksDeleteFailure(
-          s.tasks,
+          loadedState.tasks,
           taskId: id,
           message: 'Could not delete task. Check your connection',
-          query: s.query,
-          filter: s.filter,
+          query: loadedState.query,
+          filter: loadedState.filter,
         ),
       );
     }
   }
 
   void changeQuery(String query) {
-    final s = _loaded;
-    if (s != null) emit(s.copyWith(query: query));
+    final loadedState = _loadedState;
+    if (loadedState != null) emit(loadedState.copyWith(query: query));
   }
 
   void changeFilter(TaskFilter filter) {
-    final s = _loaded;
-    if (s != null) emit(s.copyWith(filter: filter));
+    final loadedState = _loadedState;
+    if (loadedState != null) emit(loadedState.copyWith(filter: filter));
   }
 }

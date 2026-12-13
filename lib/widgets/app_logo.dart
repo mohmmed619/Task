@@ -1,8 +1,8 @@
 import 'package:app/core/app_colors.dart';
 import 'package:flutter/material.dart';
 
-class TaskAppLogo extends StatelessWidget {
-  const TaskAppLogo({super.key, this.size = 56});
+class AppLogo extends StatelessWidget {
+  const AppLogo({super.key, this.size = 56});
 
   final double size;
 

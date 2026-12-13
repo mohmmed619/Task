@@ -1,4 +1,4 @@
-class AuthLogin {
+class LoginValidator {
   static String? validateEmail(String? value) {
     final email = value?.trim() ?? '';
     if (email.isEmpty) return 'Enter your email';

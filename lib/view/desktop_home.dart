@@ -2,31 +2,31 @@ import 'package:app/controller/cubit/get_data/tasks_cubit.dart';
 import 'package:app/controller/cubit/get_data/tasks_state.dart';
 import 'package:app/core/app_colors.dart';
 import 'package:app/dialogs/delete_task_dialog.dart';
-import 'package:app/widgets/StatCard.dart';
-import 'package:app/widgets/task_add_action.dart';
-import 'package:app/widgets/task_app_logo.dart';
-import 'package:app/widgets/task_filter_tabs.dart';
-import 'package:app/widgets/task_controls_section.dart';
-import 'package:app/widgets/task_list_section.dart';
-import 'package:app/widgets/task_title_logo.dart';
+import 'package:app/widgets/stat_card.dart';
+import 'package:app/widgets/add_task_action.dart';
+import 'package:app/widgets/app_logo.dart';
+import 'package:app/widgets/task_filters.dart';
+import 'package:app/widgets/task_controls.dart';
+import 'package:app/widgets/task_list.dart';
+import 'package:app/widgets/app_title.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class HomeDesktop extends StatefulWidget {
-  const HomeDesktop({super.key});
+class DesktopHome extends StatefulWidget {
+  const DesktopHome({super.key});
 
   @override
-  State<HomeDesktop> createState() => _HomeDesktopState();
+  State<DesktopHome> createState() => _DesktopHomeState();
 }
 
-class _HomeDesktopState extends State<HomeDesktop> {
+class _DesktopHomeState extends State<DesktopHome> {
   final _searchController = TextEditingController();
-  final _taskController = TextEditingController();
+  final _newTaskController = TextEditingController();
 
   @override
   void dispose() {
     _searchController.dispose();
-    _taskController.dispose();
+    _newTaskController.dispose();
     super.dispose();
   }
 
@@ -36,12 +36,12 @@ class _HomeDesktopState extends State<HomeDesktop> {
       backgroundColor: AppColors.background,
       body: BlocBuilder<TasksCubit, TasksState>(
         builder: (context, state) {
-          final cubit = context.read<TasksCubit>();
-          final loaded = state is TasksLoaded ? state : null;
-          final tasks = loaded?.visible ?? [];
-          final total = loaded?.tasks.length ?? 0;
-          final done = loaded?.doneCount ?? 0;
-          final filter = loaded?.filter ?? TaskFilter.all;
+          final tasksCubit = context.read<TasksCubit>();
+          final loadedTasks = state is TasksLoaded ? state : null;
+          final tasks = loadedTasks?.filteredTasks ?? [];
+          final totalCount = loadedTasks?.tasks.length ?? 0;
+          final completedCount = loadedTasks?.completedCount ?? 0;
+          final filter = loadedTasks?.filter ?? TaskFilter.all;
 
           return Row(
             children: [
@@ -60,19 +60,19 @@ class _HomeDesktopState extends State<HomeDesktop> {
                   children: [
                     Row(
                       children: [
-                        const TaskAppLogo(size: 40),
+                        const AppLogo(size: 40),
                         const SizedBox(width: 12),
-                        TaskTitleLogo(Title: 'My Tasks', fontSize: 20),
+                        AppTitle(title: 'My Tasks', fontSize: 20),
                       ],
                     ),
                     const SizedBox(height: 36),
-                    TaskControlsSection(
-                      done: done,
-                      total: total,
+                    TaskControls(
+                      completedCount: completedCount,
+                      totalCount: totalCount,
                       selectedFilter: filter,
                       searchController: _searchController,
-                      onSearchChanged: cubit.changeQuery,
-                      onFilterChanged: cubit.changeFilter,
+                      onSearchChanged: tasksCubit.changeQuery,
+                      onFilterChanged: tasksCubit.changeFilter,
                     ),
                   ],
                 ),
@@ -92,16 +92,16 @@ class _HomeDesktopState extends State<HomeDesktop> {
                       children: [
                         const SizedBox(height: 16),
                         Expanded(
-                          child: TaskListSection(
+                          child: TaskList(
                             state: state,
                             tasks: tasks,
-                            onRetry: cubit.loadTasks,
+                            onRetry: tasksCubit.loadTasks,
                             onClearSearch: () {
                               _searchController.clear();
-                              cubit.changeQuery('');
-                              cubit.changeFilter(TaskFilter.all);
+                              tasksCubit.changeQuery('');
+                              tasksCubit.changeFilter(TaskFilter.all);
                             },
-                            onToggle: (task) => cubit.toggleTask(task.id),
+                            onToggle: (task) => tasksCubit.toggleTask(task.id),
                             onDelete: (task) => showDeleteTaskDialog(
                               context,
                               task.id,
@@ -110,7 +110,7 @@ class _HomeDesktopState extends State<HomeDesktop> {
                                 horizontal: 400,
                                 vertical: 30,
                               ),
-                              onDelete: () => cubit.deleteTask(task.id),
+                              onDelete: () => tasksCubit.deleteTask(task.id),
                             ),
                           ),
                         ),
@@ -130,7 +130,7 @@ class _HomeDesktopState extends State<HomeDesktop> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          TaskTitleLogo(Title: 'My Tasks', fontSize: 30),
+                          AppTitle(title: 'My Tasks', fontSize: 30),
                           const SizedBox(height: 4),
                           Text(
                             'Plan your work and track your progress.',
@@ -140,10 +140,10 @@ class _HomeDesktopState extends State<HomeDesktop> {
                             ),
                           ),
                           const SizedBox(height: 20),
-                          TaskAddAction(
+                          AddTaskAction(
                             label: 'Add Task',
-                            controller: _taskController,
-                            onSave: cubit.addTask,
+                            controller: _newTaskController,
+                            onSave: tasksCubit.addTask,
                           ),
                           const SizedBox(height: 24),
                           const Text(
@@ -156,21 +156,21 @@ class _HomeDesktopState extends State<HomeDesktop> {
                           const SizedBox(height: 16),
                           StatCard(
                             title: 'Total Tasks',
-                            value: '$total',
+                            value: '$totalCount',
                             icon: Icons.list_alt,
                             color: AppColors.primary,
                           ),
                           const SizedBox(height: 12),
                           StatCard(
                             title: 'Completed',
-                            value: '$done',
+                            value: '$completedCount',
                             icon: Icons.check_circle_outline,
                             color: Colors.green,
                           ),
                           const SizedBox(height: 12),
                           StatCard(
                             title: 'Pending',
-                            value: '${total - done}',
+                            value: '${totalCount - completedCount}',
                             icon: Icons.access_time,
                             color: Colors.orange,
                           ),

@@ -1,13 +1,13 @@
 import 'package:app/dialogs/show_task_sheet.dart';
-import 'package:app/widgets/task_primary_button.dart';
+import 'package:app/widgets/primary_button.dart';
 import 'package:flutter/material.dart';
 
-class TaskAddAction extends StatelessWidget {
+class AddTaskAction extends StatelessWidget {
   final TextEditingController controller;
   final ValueChanged<String> onSave;
   final String label;
 
-  const TaskAddAction({
+  const AddTaskAction({
     super.key,
     required this.controller,
     required this.onSave,
@@ -16,7 +16,7 @@ class TaskAddAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TaskPrimaryButton(
+    return PrimaryButton(
       label: label,
       icon: Icons.add,
       onPressed: () =>

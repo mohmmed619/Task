@@ -2,31 +2,31 @@ import 'package:app/controller/cubit/get_data/tasks_cubit.dart';
 import 'package:app/controller/cubit/get_data/tasks_state.dart';
 import 'package:app/core/app_colors.dart';
 import 'package:app/dialogs/delete_task_dialog.dart';
-import 'package:app/widgets/StatCard.dart';
-import 'package:app/widgets/task_add_action.dart';
-import 'package:app/widgets/task_app_logo.dart';
-import 'package:app/widgets/task_filter_tabs.dart';
-import 'package:app/widgets/task_controls_section.dart';
-import 'package:app/widgets/task_list_section.dart';
-import 'package:app/widgets/task_title_logo.dart';
+import 'package:app/widgets/stat_card.dart';
+import 'package:app/widgets/add_task_action.dart';
+import 'package:app/widgets/app_logo.dart';
+import 'package:app/widgets/task_filters.dart';
+import 'package:app/widgets/task_controls.dart';
+import 'package:app/widgets/task_list.dart';
+import 'package:app/widgets/app_title.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class Hometablet extends StatefulWidget {
-  const Hometablet({super.key});
+class TabletHome extends StatefulWidget {
+  const TabletHome({super.key});
 
   @override
-  State<Hometablet> createState() => _HometabletState();
+  State<TabletHome> createState() => _TabletHomeState();
 }
 
-class _HometabletState extends State<Hometablet> {
+class _TabletHomeState extends State<TabletHome> {
   final _searchController = TextEditingController();
-  final _taskController = TextEditingController();
+  final _newTaskController = TextEditingController();
 
   @override
   void dispose() {
     _searchController.dispose();
-    _taskController.dispose();
+    _newTaskController.dispose();
     super.dispose();
   }
 
@@ -37,12 +37,12 @@ class _HometabletState extends State<Hometablet> {
       body: SafeArea(
         child: BlocBuilder<TasksCubit, TasksState>(
           builder: (context, state) {
-            final cubit = context.read<TasksCubit>();
-            final loaded = state is TasksLoaded ? state : null;
-            final tasks = loaded?.visible ?? [];
-            final total = loaded?.tasks.length ?? 0;
-            final done = loaded?.doneCount ?? 0;
-            final filter = loaded?.filter ?? TaskFilter.all;
+            final tasksCubit = context.read<TasksCubit>();
+            final loadedTasks = state is TasksLoaded ? state : null;
+            final tasks = loadedTasks?.filteredTasks ?? [];
+            final totalCount = loadedTasks?.tasks.length ?? 0;
+            final completedCount = loadedTasks?.completedCount ?? 0;
+            final filter = loadedTasks?.filter ?? TaskFilter.all;
 
             return Padding(
               padding: const EdgeInsets.all(24),
@@ -50,13 +50,13 @@ class _HometabletState extends State<Hometablet> {
                 children: [
                   Row(
                     children: [
-                      const TaskAppLogo(size: 48),
+                      const AppLogo(size: 48),
                       const SizedBox(width: 14),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            TaskTitleLogo(Title: 'My Tasks', fontSize: 26),
+                            AppTitle(title: 'My Tasks', fontSize: 26),
                             const SizedBox(height: 4),
                             Text(
                               'Plan your work and track your progress.',
@@ -70,10 +70,10 @@ class _HometabletState extends State<Hometablet> {
                       ),
                       SizedBox(
                         width: 150,
-                        child: TaskAddAction(
+                        child: AddTaskAction(
                           label: 'Add Task',
-                          controller: _taskController,
-                          onSave: (title) => cubit.addTask(title),
+                          controller: _newTaskController,
+                          onSave: (title) => tasksCubit.addTask(title),
                         ),
                       ),
                     ],
@@ -85,7 +85,7 @@ class _HometabletState extends State<Hometablet> {
                       Expanded(
                         child: StatCard(
                           title: 'Total Tasks',
-                          value: '$total',
+                          value: '$totalCount',
                           icon: Icons.list_alt,
                           color: AppColors.primary,
                         ),
@@ -94,7 +94,7 @@ class _HometabletState extends State<Hometablet> {
                       Expanded(
                         child: StatCard(
                           title: 'Completed',
-                          value: '$done',
+                          value: '$completedCount',
                           icon: Icons.check_circle_outline,
                           color: Colors.green,
                         ),
@@ -103,7 +103,7 @@ class _HometabletState extends State<Hometablet> {
                       Expanded(
                         child: StatCard(
                           title: 'Pending',
-                          value: '${total - done}',
+                          value: '${totalCount - completedCount}',
                           icon: Icons.access_time,
                           color: Colors.orange,
                         ),
@@ -126,13 +126,13 @@ class _HometabletState extends State<Hometablet> {
                                 borderRadius: BorderRadius.circular(24),
                                 border: Border.all(color: Colors.grey.shade200),
                               ),
-                              child: TaskControlsSection(
-                                done: done,
-                                total: total,
+                              child: TaskControls(
+                                completedCount: completedCount,
+                                totalCount: totalCount,
                                 selectedFilter: filter,
                                 searchController: _searchController,
-                                onSearchChanged: cubit.changeQuery,
-                                onFilterChanged: cubit.changeFilter,
+                                onSearchChanged: tasksCubit.changeQuery,
+                                onFilterChanged: tasksCubit.changeFilter,
                               ),
                             ),
                           ),
@@ -147,16 +147,17 @@ class _HometabletState extends State<Hometablet> {
                               borderRadius: BorderRadius.circular(24),
                               border: Border.all(color: Colors.grey.shade200),
                             ),
-                            child: TaskListSection(
+                            child: TaskList(
                               state: state,
                               tasks: tasks,
-                              onRetry: cubit.loadTasks,
+                              onRetry: tasksCubit.loadTasks,
                               onClearSearch: () {
                                 _searchController.clear();
-                                cubit.changeQuery('');
-                                cubit.changeFilter(TaskFilter.all);
+                                tasksCubit.changeQuery('');
+                                tasksCubit.changeFilter(TaskFilter.all);
                               },
-                              onToggle: (task) => cubit.toggleTask(task.id),
+                              onToggle: (task) =>
+                                  tasksCubit.toggleTask(task.id),
                               onDelete: (task) => showDeleteTaskDialog(
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 100,
@@ -165,7 +166,7 @@ class _HometabletState extends State<Hometablet> {
                                 context,
                                 task.id,
                                 task.title,
-                                onDelete: () => cubit.deleteTask(task.id),
+                                onDelete: () => tasksCubit.deleteTask(task.id),
                               ),
                             ),
                           ),

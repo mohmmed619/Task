@@ -2,18 +2,18 @@ import 'dart:async';
 
 import 'package:app/core/app_colors.dart';
 import 'package:app/routes/app_routes.dart';
-import 'package:app/widgets/task_splash_content.dart';
+import 'package:app/widgets/splash_content.dart';
 
 import 'package:flutter/material.dart';
 
-class TaskSplashPage extends StatefulWidget {
-  const TaskSplashPage({super.key});
+class SplashPage extends StatefulWidget {
+  const SplashPage({super.key});
 
   @override
-  State<TaskSplashPage> createState() => _TaskSplashPageState();
+  State<SplashPage> createState() => _SplashPageState();
 }
 
-class _TaskSplashPageState extends State<TaskSplashPage> {
+class _SplashPageState extends State<SplashPage> {
   double _opacity = 0;
   double _scale = 0.8;
   Timer? _timer;
@@ -55,7 +55,7 @@ class _TaskSplashPageState extends State<TaskSplashPage> {
             scale: _scale,
             duration: const Duration(milliseconds: 800),
             curve: Curves.easeOutBack,
-            child: const TaskSplashContent(),
+            child: const SplashContent(),
           ),
         ),
       ),
