@@ -1,5 +1,5 @@
-import 'package:app/controller/cubit/get_data_cubit/data_cubit.dart';
-import 'package:app/controller/cubit/get_data_cubit/data_state.dart';
+import 'package:app/controller/cubit/get_data/tasks_cubit.dart';
+import 'package:app/controller/cubit/get_data/tasks_state.dart';
 import 'package:app/core/app_colors.dart';
 import 'package:app/dialogs/delete_task_dialog.dart';
 import 'package:app/widgets/StatCard.dart';

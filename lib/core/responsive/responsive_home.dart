@@ -1,7 +1,6 @@
 import 'package:app/core/responsive/responsive_builder.dart';
 import 'package:app/view/home_desktop.dart';
 import 'package:app/view/home_mobile.dart';
-
 import 'package:flutter/material.dart';
 
 class ResponsiveHome extends StatelessWidget {

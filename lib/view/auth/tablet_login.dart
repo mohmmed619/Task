@@ -1,5 +1,4 @@
 import 'package:app/core/app_colors.dart';
-import 'package:app/core/responsive/responsive_home.dart';
 import 'package:app/widgets/task_login_form.dart';
 import 'package:flutter/material.dart';
 
@@ -33,7 +32,6 @@ class TabletLogin extends StatelessWidget {
                   ],
                 ),
                 child: TaskLoginForm(
-                  homeBuilder: () => const ResponsiveHome(),
                   logoSize: 64,
                   titleSize: 30,
                   subtitleSize: 15,

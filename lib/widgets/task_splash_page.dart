@@ -1,9 +1,7 @@
 import 'dart:async';
-import 'package:app/view/auth/desktop_login.dart';
-import 'package:app/view/auth/mobile_login.dart';
-import 'package:app/view/auth/tablet_login.dart';
+
 import 'package:app/core/app_colors.dart';
-import 'package:app/core/responsive/responsive_builder.dart';
+import 'package:app/routes/app_routes.dart';
 import 'package:app/widgets/task_splash_content.dart';
 
 import 'package:flutter/material.dart';
@@ -35,15 +33,7 @@ class _TaskSplashPageState extends State<TaskSplashPage> {
 
     _timer = Timer(const Duration(seconds: 2), () {
       if (!mounted) return;
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(
-          builder: (_) => const ResponsiveBuilder(
-            mobile: MobileLogin(),
-            tablet: TabletLogin(),
-            desktop: DesktopLogin(),
-          ),
-        ),
-      );
+      Navigator.of(context).pushReplacementNamed(AppRoutes.login);
     });
   }
 

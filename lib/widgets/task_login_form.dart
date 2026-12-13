@@ -6,11 +6,11 @@ import 'package:app/widgets/task_app_logo.dart';
 import 'package:app/widgets/task_labeled_text_field.dart';
 import 'package:app/widgets/task_primary_button.dart';
 import 'package:app/controller/cubit/login/login_cubit.dart';
+import 'package:app/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class TaskLoginForm extends StatefulWidget {
-  final Widget Function() homeBuilder;
   final double logoSize;
   final double titleSize;
   final double subtitleSize;
@@ -22,7 +22,6 @@ class TaskLoginForm extends StatefulWidget {
 
   const TaskLoginForm({
     super.key,
-    required this.homeBuilder,
     this.logoSize = 50,
     this.titleSize = 25,
     this.subtitleSize = 13,
@@ -100,9 +99,7 @@ class _TaskLoginFormState extends State<TaskLoginForm> {
           BlocConsumer<LoginCubit, LoginState>(
             listener: (context, state) {
               if (state is LoginSuccess) {
-                Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(builder: (_) => widget.homeBuilder()),
-                );
+                Navigator.of(context).pushReplacementNamed(AppRoutes.home);
               }
 
               if (state is LoginFailure) {
