@@ -106,6 +106,10 @@ class _HomeDesktopState extends State<HomeDesktop> {
                               context,
                               task.id,
                               task.title,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 400,
+                                vertical: 30,
+                              ),
                               onDelete: () => cubit.deleteTask(task.id),
                             ),
                           ),

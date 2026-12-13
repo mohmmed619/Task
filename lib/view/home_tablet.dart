@@ -158,6 +158,10 @@ class _HometabletState extends State<Hometablet> {
                               },
                               onToggle: (task) => cubit.toggleTask(task.id),
                               onDelete: (task) => showDeleteTaskDialog(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 100,
+                                  vertical: 30,
+                                ),
                                 context,
                                 task.id,
                                 task.title,

@@ -10,6 +10,7 @@ Future<bool?> showDeleteTaskDialog(
   int taskId,
   String taskTitle, {
   required VoidCallback onDelete,
+  EdgeInsets padding = const EdgeInsets.symmetric(horizontal: 20),
 }) {
   return showDialog<bool>(
     context: context,
@@ -27,61 +28,70 @@ Future<bool?> showDeleteTaskDialog(
 
         return PopScope(
           canPop: !isLoading,
-          child: Dialog(
-            backgroundColor: AppColors.surface,
-            insetPadding: const EdgeInsets.symmetric(horizontal: 20),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(24),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'Delete task?',
-                    style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    '“$taskTitle” will be removed from your list.',
-                    style: TextStyle(
-                      fontSize: 16,
-                      height: 1.4,
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                  if (error != null) ...[
-                    const SizedBox(height: 12),
-                    Text(error, style: const TextStyle(color: AppColors.error)),
-                  ],
-                  const SizedBox(height: 20),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TaskPrimaryButton(
-                          label: 'Cancel',
-                          backgroundColor: AppColors.surface,
-                          color: AppColors.textPrimary,
-                          borderColor: AppColors.border,
-                          onPressed: isLoading
-                              ? null
-                              : () => Navigator.pop(dialogContext, false),
-                        ),
+          child: Padding(
+            padding: padding,
+            child: Dialog(
+              backgroundColor: AppColors.surface,
+              insetPadding: const EdgeInsets.symmetric(horizontal: 20),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(24),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Delete task?',
+                      style: TextStyle(
+                        fontSize: 26,
+                        fontWeight: FontWeight.bold,
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: TaskPrimaryButton(
-                          isLoading: isLoading,
-                          label: 'Delete',
-                          backgroundColor: AppColors.error,
-                          onPressed: isLoading ? null : onDelete,
-                        ),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      '“$taskTitle” will be removed from your list.',
+                      style: TextStyle(
+                        fontSize: 16,
+                        height: 1.4,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                    if (error != null) ...[
+                      const SizedBox(height: 12),
+                      Text(
+                        error,
+                        style: const TextStyle(color: AppColors.error),
                       ),
                     ],
-                  ),
-                ],
+                    const SizedBox(height: 20),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: TaskPrimaryButton(
+                            label: 'Cancel',
+                            backgroundColor: AppColors.surface,
+                            color: AppColors.textPrimary,
+                            borderColor: AppColors.border,
+                            onPressed: isLoading
+                                ? null
+                                : () => Navigator.pop(dialogContext, false),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: TaskPrimaryButton(
+                            isLoading: isLoading,
+                            label: 'Delete',
+                            backgroundColor: AppColors.error,
+                            onPressed: isLoading ? null : onDelete,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
