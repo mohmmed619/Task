@@ -12,6 +12,14 @@ class TasksCubit extends Cubit<TasksState> {
     loadTasks();
   }
 
+  static const _url = 'https://dummyjson.com/todos';
+  static const _timeout = Duration(seconds: 8);
+
+  TasksLoaded? get _loaded {
+    final s = state;
+    return s is TasksLoaded && s is! TasksDeleting ? s : null;
+  }
+
   Future<void> addTask(String title) async {
     final s = state;
     if (s is! TasksLoaded) return;
@@ -20,25 +28,22 @@ class TasksCubit extends Cubit<TasksState> {
       id: DateTime.now().millisecondsSinceEpoch,
       title: title,
     );
-
     emit(s.copyWith(tasks: [task, ...s.tasks]));
 
     try {
       final res = await http
           .post(
-            Uri.parse('https://dummyjson.com/todos/add'),
+            Uri.parse('$_url/add'),
             headers: {'Content-Type': 'application/json'},
             body: jsonEncode({'todo': title, 'completed': false, 'userId': 1}),
           )
-          .timeout(const Duration(seconds: 8));
-      if (res.statusCode != 201 && res.statusCode != 200) throw Exception();
-    } catch (e) {
-      final current = state;
-      if (current is! TasksLoaded) return;
+          .timeout(_timeout);
+      if (res.statusCode != 200 && res.statusCode != 201) throw Exception();
+    } catch (_) {
+      final cur = state;
+      if (cur is! TasksLoaded) return;
       emit(
-        current.copyWith(
-          tasks: current.tasks.where((t) => t.id != task.id).toList(),
-        ),
+        cur.copyWith(tasks: cur.tasks.where((t) => t.id != task.id).toList()),
       );
     }
   }
@@ -46,9 +51,7 @@ class TasksCubit extends Cubit<TasksState> {
   Future<void> loadTasks() async {
     emit(TasksLoading());
     try {
-      final res = await http
-          .get(Uri.parse('https://dummyjson.com/todos'))
-          .timeout(const Duration(seconds: 8));
+      final res = await http.get(Uri.parse(_url)).timeout(_timeout);
 
       if (res.statusCode != 200) {
         emit(TasksFailure('Server error (${res.statusCode})'));
@@ -59,14 +62,14 @@ class TasksCubit extends Cubit<TasksState> {
       emit(TasksLoaded(data.map((e) => TaskModel.fromJson(e)).toList()));
     } on TimeoutException {
       emit(TasksFailure('Connection timed out. Check your internet'));
-    } catch (e) {
+    } catch (_) {
       emit(TasksFailure('Check your connection and try again'));
     }
   }
 
   void toggleTask(int id) {
-    final s = state;
-    if (s is! TasksLoaded || s is TasksDeleting) return;
+    final s = _loaded;
+    if (s == null) return;
     emit(
       s.copyWith(
         tasks: s.tasks
@@ -79,70 +82,49 @@ class TasksCubit extends Cubit<TasksState> {
   }
 
   Future<void> deleteTask(int id) async {
-    final s = state;
-    if (s is! TasksLoaded || s is TasksDeleting) return;
-    if (!s.tasks.any((task) => task.id == id)) return;
+    final s = _loaded;
+    if (s == null || !s.tasks.any((t) => t.id == id)) return;
+
+    TasksDeleteFailure failure(String message) => TasksDeleteFailure(
+      s.tasks,
+      taskId: id,
+      message: message,
+      query: s.query,
+      filter: s.filter,
+    );
 
     emit(TasksDeleting(s.tasks, taskId: id, query: s.query, filter: s.filter));
 
     try {
-      final response = await http
-          .delete(Uri.parse('https://dummyjson.com/todos/$id'))
-          .timeout(const Duration(seconds: 8));
+      final res = await http.delete(Uri.parse('$_url/$id')).timeout(_timeout);
 
-      if (response.statusCode < 200 || response.statusCode >= 300) {
-        emit(
-          TasksDeleteFailure(
-            s.tasks,
-            taskId: id,
-            message: 'Could not delete task (${response.statusCode})',
-            query: s.query,
-            filter: s.filter,
-          ),
-        );
+      if (res.statusCode < 200 || res.statusCode >= 300) {
+        emit(failure('Could not delete task (${res.statusCode})'));
         return;
       }
 
       emit(
         TasksDeleteSuccess(
-          s.tasks.where((task) => task.id != id).toList(),
+          s.tasks.where((t) => t.id != id).toList(),
           taskId: id,
           query: s.query,
           filter: s.filter,
         ),
       );
     } on TimeoutException {
-      emit(
-        TasksDeleteFailure(
-          s.tasks,
-          taskId: id,
-          message: 'Deleting the task timed out. Check your internet',
-          query: s.query,
-          filter: s.filter,
-        ),
-      );
-    } catch (error) {
-      emit(
-        TasksDeleteFailure(
-          s.tasks,
-          taskId: id,
-          message: 'Could not delete task: $error',
-          query: s.query,
-          filter: s.filter,
-        ),
-      );
+      emit(failure('Deleting the task timed out. Check your internet'));
+    } catch (e) {
+      emit(failure('Could not delete task: $e'));
     }
   }
 
   void changeQuery(String query) {
-    final s = state;
-    if (s is! TasksLoaded || s is TasksDeleting) return;
-    emit(s.copyWith(query: query));
+    final s = _loaded;
+    if (s != null) emit(s.copyWith(query: query));
   }
 
   void changeFilter(TaskFilter filter) {
-    final s = state;
-    if (s is! TasksLoaded || s is TasksDeleting) return;
-    emit(s.copyWith(filter: filter));
+    final s = _loaded;
+    if (s != null) emit(s.copyWith(filter: filter));
   }
 }
