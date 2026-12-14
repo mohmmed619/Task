@@ -33,7 +33,6 @@ class _DesktopHomeState extends State<DesktopHome> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: BlocBuilder<TasksCubit, TasksState>(
         builder: (context, state) {
           final tasksCubit = context.read<TasksCubit>();

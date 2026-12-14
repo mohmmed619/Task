@@ -8,7 +8,6 @@ class DesktopLogin extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -22,11 +21,7 @@ class DesktopLogin extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: const Color(0xFFE0E0E8)),
                 ),
-                child: LoginForm(
-                  logoSize: 56,
-                  titleSize: 28,
-                  subtitleSize: 14,
-                ),
+                child: LoginForm(logoSize: 56, titleSize: 28, subtitleSize: 14),
               ),
             ),
           ),

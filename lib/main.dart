@@ -1,5 +1,6 @@
 import 'package:app/controller/cubit/get_data/tasks_cubit.dart';
 import 'package:app/controller/cubit/login/login_cubit.dart';
+import 'package:app/core/app_colors.dart';
 import 'package:app/routes/app_routes.dart';
 import 'package:app/app_router.dart';
 import 'package:flutter/material.dart';
@@ -20,6 +21,7 @@ class TaskApp extends StatelessWidget {
         BlocProvider(create: (_) => TasksCubit()),
       ],
       child: MaterialApp(
+        theme: ThemeData(scaffoldBackgroundColor: AppColors.background),
         debugShowCheckedModeBanner: false,
         initialRoute: AppRoutes.splash,
         routes: AppRouter.routes,

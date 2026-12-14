@@ -33,7 +33,6 @@ class _TabletHomeState extends State<TabletHome> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: BlocBuilder<TasksCubit, TasksState>(
           builder: (context, state) {
