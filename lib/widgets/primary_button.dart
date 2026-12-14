@@ -11,6 +11,7 @@ class PrimaryButton extends StatefulWidget {
     this.backgroundColor,
     this.color,
     this.borderColor,
+    this.disabledForegroundColor,
   });
 
   final String label;
@@ -18,6 +19,7 @@ class PrimaryButton extends StatefulWidget {
   final IconData? icon;
   final bool isLoading;
   final Color? backgroundColor;
+  final Color? disabledForegroundColor;
   final Color? color;
   final Color? borderColor;
 
@@ -27,6 +29,8 @@ class PrimaryButton extends StatefulWidget {
 
 class _PrimaryButtonState extends State<PrimaryButton> {
   bool _isPressed = false;
+
+  Color? get disabledForegroundColor => null;
 
   void _setPressed(bool value) {
     if (_isPressed != value) setState(() => _isPressed = value);
@@ -53,8 +57,9 @@ class _PrimaryButtonState extends State<PrimaryButton> {
             style: ElevatedButton.styleFrom(
               backgroundColor: backgroundColor,
               foregroundColor: foregroundColor,
-              disabledBackgroundColor: backgroundColor,
-              disabledForegroundColor: foregroundColor,
+              disabledBackgroundColor: disabledForegroundColor,
+              disabledForegroundColor: disabledForegroundColor,
+
               elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),

@@ -101,7 +101,11 @@ class _TaskSheetState extends State<_TaskSheet> {
             },
           ),
           const SizedBox(height: 12),
-          PrimaryButton(label: 'Save', onPressed: _canSave ? _save : null),
+          PrimaryButton(
+            label: 'Save',
+            onPressed: _canSave ? _save : null,
+            disabledForegroundColor: AppColors.error.withOpacity(0.10),
+          ),
         ],
       ),
     );
