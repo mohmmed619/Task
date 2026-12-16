@@ -1,7 +1,7 @@
-import 'package:app/controller/cubit/get_data/tasks_cubit.dart';
-import 'package:app/controller/cubit/login/login_cubit.dart';
+import 'package:app/logic/cubit/tasks/tasks_cubit.dart';
+import 'package:app/logic/cubit/auth/login_cubit.dart';
 import 'package:app/core/app_colors.dart';
-import 'package:app/routes/app_routes.dart';
+import 'package:app/routing/app_routes.dart';
 import 'package:app/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
