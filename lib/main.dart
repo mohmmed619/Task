@@ -1,11 +1,8 @@
 import 'package:app/core/colors/app_colors.dart';
-import 'package:app/logic/bloc/auth/login_bloc.dart';
-import 'package:app/logic/bloc/connectivity/connectivity_bloc.dart';
-import 'package:app/logic/bloc/security/security_bloc.dart';
-import 'package:app/logic/bloc/tasks/tasks_bloc.dart';
+import 'package:app/core/constants/routing/app_providers.dart';
 import 'package:app/presentation/widgets/tasks/internet_status.dart';
+import 'package:app/core/constants/routing/app_router.dart';
 import 'package:app/routing/app_routes.dart';
-import 'package:app/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -19,12 +16,7 @@ class TaskApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (_) => LoginBloc()),
-        BlocProvider(create: (_) => TasksBloc()),
-        BlocProvider(create: (_) => SecurityBloc()),
-        BlocProvider(create: (_) => ConnectivityBloc()),
-      ],
+      providers: AppProviders.providers,
       child: MaterialApp(
         builder: (context, child) {
           return Stack(
