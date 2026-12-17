@@ -1,4 +1,4 @@
-import 'package:app/core/app_colors.dart';
+import 'package:app/core/colors/app_colors.dart';
 import 'package:app/presentation/widgets/auth/labeled_text_field.dart';
 import 'package:app/presentation/widgets/common/primary_button.dart';
 import 'package:app/presentation/widgets/common/app_title.dart';
@@ -104,7 +104,7 @@ class _TaskSheetState extends State<_TaskSheet> {
           PrimaryButton(
             label: 'Save',
             onPressed: _canSave ? _save : null,
-            disabledForegroundColor: AppColors.error.withOpacity(0.10),
+            disabledForegroundColor: AppColors.error.withValues(alpha: 0.10),
           ),
         ],
       ),

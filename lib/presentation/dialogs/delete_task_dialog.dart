@@ -1,6 +1,6 @@
-import 'package:app/core/app_colors.dart';
-import 'package:app/logic/cubit/tasks/tasks_cubit.dart';
-import 'package:app/logic/cubit/tasks/tasks_state.dart';
+import 'package:app/core/colors/app_colors.dart';
+import 'package:app/logic/bloc/tasks/tasks_bloc.dart';
+import 'package:app/logic/bloc/tasks/tasks_state.dart';
 import 'package:app/presentation/widgets/common/primary_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,7 +14,7 @@ Future<bool?> showDeleteTaskDialog(
 }) {
   return showDialog<bool>(
     context: context,
-    builder: (dialogContext) => BlocConsumer<TasksCubit, TasksState>(
+    builder: (dialogContext) => BlocConsumer<TasksBloc, TasksState>(
       listener: (context, state) {
         if (state is TasksDeleteSuccess && state.taskId == taskId) {
           Navigator.of(dialogContext).pop(true);

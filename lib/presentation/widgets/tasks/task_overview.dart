@@ -1,4 +1,4 @@
-import 'package:app/core/app_colors.dart';
+import 'package:app/core/colors/app_colors.dart';
 import 'package:app/presentation/widgets/tasks/stat_card.dart';
 import 'package:flutter/material.dart';
 

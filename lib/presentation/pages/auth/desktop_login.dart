@@ -1,4 +1,3 @@
-import 'package:app/core/app_colors.dart';
 import 'package:app/presentation/widgets/auth/login_form.dart';
 import 'package:flutter/material.dart';
 

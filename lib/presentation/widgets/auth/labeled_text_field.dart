@@ -1,4 +1,4 @@
-import 'package:app/core/app_colors.dart';
+import 'package:app/core/colors/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class LabeledTextField extends StatefulWidget {
@@ -75,7 +75,8 @@ class _LabeledTextFieldState extends State<LabeledTextField> {
                       size: 20,
                       color: AppColors.textSecondary,
                     ),
-                    onPressed: () => setState(() => _isPasswordHidden = !_isPasswordHidden),
+                    onPressed: () =>
+                        setState(() => _isPasswordHidden = !_isPasswordHidden),
                   )
                 : null,
           ),

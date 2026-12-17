@@ -1,6 +1,7 @@
-import 'package:app/logic/cubit/tasks/tasks_cubit.dart';
-import 'package:app/logic/cubit/tasks/tasks_state.dart';
-import 'package:app/core/app_colors.dart';
+import 'package:app/logic/bloc/tasks/tasks_bloc.dart';
+import 'package:app/logic/bloc/tasks/tasks_event.dart';
+import 'package:app/logic/bloc/tasks/tasks_state.dart';
+import 'package:app/core/colors/app_colors.dart';
 import 'package:app/presentation/dialogs/delete_task_dialog.dart';
 import 'package:app/presentation/widgets/tasks/add_task_action.dart';
 import 'package:app/presentation/widgets/common/app_logo.dart';
@@ -34,9 +35,9 @@ class _DesktopHomeState extends State<DesktopHome> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: BlocBuilder<TasksCubit, TasksState>(
+      body: BlocBuilder<TasksBloc, TasksState>(
         builder: (context, state) {
-          final tasksCubit = context.read<TasksCubit>();
+          final tasksBloc = context.read<TasksBloc>();
           final loadedTasks = state is TasksLoaded ? state : null;
           final tasks = loadedTasks?.filteredTasks ?? [];
           final totalCount = loadedTasks?.tasks.length ?? 0;
@@ -71,8 +72,10 @@ class _DesktopHomeState extends State<DesktopHome> {
                       totalCount: totalCount,
                       selectedFilter: filter,
                       searchController: _searchController,
-                      onSearchChanged: tasksCubit.changeQuery,
-                      onFilterChanged: tasksCubit.changeFilter,
+                      onSearchChanged: (query) =>
+                          tasksBloc.add(ChangeQuery(query)),
+                      onFilterChanged: (filter) =>
+                          tasksBloc.add(ChangeFilter(filter)),
                     ),
                   ],
                 ),
@@ -95,13 +98,14 @@ class _DesktopHomeState extends State<DesktopHome> {
                           child: TaskList(
                             state: state,
                             tasks: tasks,
-                            onRetry: tasksCubit.loadTasks,
+                            onRetry: () => tasksBloc.add(const LoadTasks()),
                             onClearSearch: () {
                               _searchController.clear();
-                              tasksCubit.changeQuery('');
-                              tasksCubit.changeFilter(TaskFilter.all);
+                              tasksBloc.add(const ChangeQuery(''));
+                              tasksBloc.add(const ChangeFilter(TaskFilter.all));
                             },
-                            onToggle: (task) => tasksCubit.toggleTask(task.id),
+                            onToggle: (task) =>
+                                tasksBloc.add(ToggleTask(task.id)),
                             onDelete: (task) => showDeleteTaskDialog(
                               context,
                               task.id,
@@ -110,7 +114,8 @@ class _DesktopHomeState extends State<DesktopHome> {
                                 horizontal: 400,
                                 vertical: 30,
                               ),
-                              onDelete: () => tasksCubit.deleteTask(task.id),
+                              onDelete: () =>
+                                  tasksBloc.add(DeleteTask(task.id)),
                             ),
                           ),
                         ),
@@ -121,7 +126,7 @@ class _DesktopHomeState extends State<DesktopHome> {
               ),
 
               Container(
-                color: AppColors.primary.withOpacity(0.10),
+                color: AppColors.primary.withValues(alpha: 0.10),
                 child: SizedBox(
                   width: 320,
                   child: Padding(
@@ -135,7 +140,7 @@ class _DesktopHomeState extends State<DesktopHome> {
                           AddTaskAction(
                             label: 'Add Task',
                             controller: _newTaskController,
-                            onSave: tasksCubit.addTask,
+                            onSave: (title) => tasksBloc.add(AddTask(title)),
                           ),
                           const SizedBox(height: 24),
                           const Text(

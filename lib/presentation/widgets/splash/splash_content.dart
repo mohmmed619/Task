@@ -3,7 +3,7 @@ import 'package:app/presentation/widgets/common/app_title.dart';
 import 'package:flutter/material.dart';
 
 class SplashContent extends StatelessWidget {
-  const SplashContent();
+  const SplashContent({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -25,15 +25,9 @@ class TaskControls extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        ProgressCard(
-          completedCount: completedCount,
-          totalCount: totalCount,
-        ),
+        ProgressCard(completedCount: completedCount, totalCount: totalCount),
         const SizedBox(height: 16),
-        TaskSearch(
-          controller: searchController,
-          onChanged: onSearchChanged,
-        ),
+        TaskSearch(controller: searchController, onChanged: onSearchChanged),
         const SizedBox(height: 16),
         TaskFilters(selected: selectedFilter, onSelected: onFilterChanged),
       ],

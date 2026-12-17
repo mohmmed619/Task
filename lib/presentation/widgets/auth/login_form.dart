@@ -1,11 +1,12 @@
-import 'package:app/logic/cubit/auth/login_state.dart';
-import 'package:app/core/app_colors.dart';
+import 'package:app/logic/bloc/auth/login_event.dart';
+import 'package:app/logic/bloc/auth/login_state.dart';
+import 'package:app/core/colors/app_colors.dart';
 import 'package:app/core/validators/login_validator.dart';
 import 'package:app/presentation/widgets/common/app_title.dart';
 import 'package:app/presentation/widgets/common/app_logo.dart';
 import 'package:app/presentation/widgets/auth/labeled_text_field.dart';
 import 'package:app/presentation/widgets/common/primary_button.dart';
-import 'package:app/logic/cubit/auth/login_cubit.dart';
+import 'package:app/logic/bloc/auth/login_bloc.dart';
 import 'package:app/routing/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -43,11 +44,11 @@ class _LoginFormState extends State<LoginForm> {
 
   void _submit() {
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    if (context.read<LoginCubit>().state is LoginLoading) return;
+    final loginBloc = context.read<LoginBloc>();
+    if (loginBloc.state is LoginLoading) return;
 
-    context.read<LoginCubit>().login(
-      _emailController.text,
-      _passwordController.text,
+    loginBloc.add(
+      LoginSubmitted(_emailController.text, _passwordController.text),
     );
   }
 
@@ -96,7 +97,7 @@ class _LoginFormState extends State<LoginForm> {
             onSubmitted: (_) => _submit(),
           ),
           SizedBox(height: widget.buttonGap),
-          BlocConsumer<LoginCubit, LoginState>(
+          BlocConsumer<LoginBloc, LoginState>(
             listener: (context, state) {
               if (state is LoginSuccess) {
                 Navigator.of(context).pushReplacementNamed(AppRoutes.home);

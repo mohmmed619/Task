@@ -1,10 +1,13 @@
 import 'dart:async';
 
-import 'package:app/core/app_colors.dart';
+import 'package:app/logic/bloc/security/security_bloc.dart';
+import 'package:app/logic/bloc/security/security_event.dart';
+import 'package:app/logic/bloc/security/security_state.dart';
 import 'package:app/routing/app_routes.dart';
 import 'package:app/presentation/widgets/splash/splash_content.dart';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -32,8 +35,9 @@ class _SplashPageState extends State<SplashPage> {
     });
 
     _timer = Timer(const Duration(seconds: 2), () {
-      if (!mounted) return;
-      Navigator.of(context).pushReplacementNamed(AppRoutes.login);
+      if (mounted) {
+        context.read<SecurityBloc>().add(const CheckDeviceSecurity());
+      }
     });
   }
 
@@ -45,16 +49,36 @@ class _SplashPageState extends State<SplashPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: AnimatedOpacity(
-          opacity: _opacity,
-          duration: const Duration(milliseconds: 800),
-          child: AnimatedScale(
-            scale: _scale,
+    return BlocListener<SecurityBloc, SecurityState>(
+      listener: (context, state) {
+        if (state is SecurityAllowed) {
+          Navigator.of(context).pushReplacementNamed(AppRoutes.login);
+        } else if (state is SecurityBlocked) {
+          showDialog<void>(
+            context: context,
+            barrierDismissible: false,
+            builder: (_) => AlertDialog(
+              title: const Text('تحذير أمني'),
+              content: Text(state.message),
+            ),
+          );
+        } else if (state is SecurityFailure) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(state.message)));
+        }
+      },
+      child: Scaffold(
+        body: Center(
+          child: AnimatedOpacity(
+            opacity: _opacity,
             duration: const Duration(milliseconds: 800),
-            curve: Curves.easeOutBack,
-            child: const SplashContent(),
+            child: AnimatedScale(
+              scale: _scale,
+              duration: const Duration(milliseconds: 800),
+              curve: Curves.easeOutBack,
+              child: const SplashContent(),
+            ),
           ),
         ),
       ),

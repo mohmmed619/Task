@@ -1,5 +1,6 @@
-import 'package:app/logic/cubit/tasks/tasks_state.dart';
-import 'package:app/core/app_colors.dart';
+import 'package:app/core/constants/con_img/con_img.dart';
+import 'package:app/logic/bloc/tasks/tasks_state.dart';
+import 'package:app/core/colors/app_colors.dart';
 import 'package:app/data/models/task.dart';
 import 'package:app/presentation/widgets/tasks/empty_state.dart';
 import 'package:app/presentation/widgets/tasks/task_item.dart';
@@ -65,6 +66,7 @@ class TaskList extends StatelessWidget {
       itemBuilder: (context, index) {
         final task = tasks[index];
         return TaskItem(
+          imageUrl: imageForTask(task.title),
           isCompleted: task.isCompleted,
           title: task.title,
           onToggle: () => onToggle(task),

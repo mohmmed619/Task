@@ -1,4 +1,4 @@
-import '../constants/screen_breakpoints.dart';
+import 'package:app/core/constants/screen_breakpoints.dart';
 import 'package:flutter/material.dart';
 
 class ResponsiveBuilder extends StatelessWidget {

@@ -1,4 +1,4 @@
-import 'package:app/core/app_colors.dart';
+import 'package:app/core/colors/app_colors.dart';
 import 'package:flutter/material.dart';
 
 enum TaskFilter { all, pending, completed }
@@ -35,9 +35,7 @@ class TaskFilters extends StatelessWidget {
                 filter.name[0].toUpperCase() + filter.name.substring(1),
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
-                  color: active
-                      ? AppColors.primary
-                      : AppColors.textSecondary,
+                  color: active ? AppColors.primary : AppColors.textSecondary,
                 ),
               ),
             ),
