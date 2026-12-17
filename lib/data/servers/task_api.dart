@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:app/core/constants/api_constants.dart';
+import 'package:app/core/constants/api/api_constants.dart';
 import 'package:app/core/constants/request_timeout.dart';
 import 'package:app/data/models/task.dart';
 import 'package:http/http.dart' as http;

@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:app/logic/bloc/security/security_bloc.dart';
 import 'package:app/logic/bloc/security/security_event.dart';
 import 'package:app/logic/bloc/security/security_state.dart';
-import 'package:app/routing/app_routes.dart';
 import 'package:app/presentation/widgets/splash/splash_content.dart';
+import 'package:app/routing/app_routes.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
